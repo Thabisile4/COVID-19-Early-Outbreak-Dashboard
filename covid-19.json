@@ -1,0 +1,17 @@
+{
+  "source": "COVID-19 Data Repository by Johns Hopkins CSSE",
+  "period": "2020-02-01 to 2020-03-31",
+  "countries": [
+    {
+      "country": "China",
+      "code": "CN",
+      "data": [
+        { "date": "2020-02-01", "cases": 11800 },
+        { "date": "2020-02-08", "cases": 36800 },
+        { "date": "2020-02-15", "cases": 68500 },
+        { "date": "2020-02-22", "cases": 76900 },
+        { "date": "2020-02-29", "cases": 79300 }
+      ]
+    }
+  ]
+}
