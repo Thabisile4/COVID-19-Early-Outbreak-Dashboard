@@ -1,28 +1,23 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>COVID-19 Early Outbreak Dashboard</title>
-  <link rel="stylesheet" href="style.css">
-  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-</head>
-<body>
-  <h1>COVID-19 Early Outbreak Dashboard</h1>
+fetch('covid-19.json')
+  .then(res => res.json())
+  .then(data => {
+    // FIX: handle both {countries: [...]} and [...] formats
+    const countriesList = data.countries || data;
+    console.log(countriesList);
 
-  <label for="countrySelect">Select Country:</label>
-  <select id="countrySelect"></select>
+    const select = document.querySelector('select');
+    select.innerHTML = '';
+    countriesList.forEach(c => {
+      const name = c.country || c.name;
+      const opt = document.createElement('option');
+      opt.value = name;
+      opt.textContent = name;
+      select.appendChild(opt);
+    });
 
-  <button id="toggleBtn">Switch to Bar Chart</button>
-
-  <div>
-    <p>Total Cases: <span id="totalCases">-</span></p>
-    <p>Peak Date: <span id="peakDate">-</span></p>
-    <p>Growth Rate: <span id="growthRate">-</span></p>
-  </div>
-
-  <canvas id="covidChart"></canvas>
-
-  <script src="script.js"></script>
-</body>
-</html>
+    // Now call your update function with first country
+    if (countriesList.length > 0) {
+      updateDashboard(countriesList[0]);
+    }
+    window.allCountries = countriesList;
+  });
