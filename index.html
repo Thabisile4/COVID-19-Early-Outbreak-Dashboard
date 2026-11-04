@@ -1,45 +1,28 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>COVID-19 Early Outbreak Dashboard</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>COVID-19 Early Outbreak Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-    <header>
-        <h1>COVID-19 Early Outbreak Dashboard</h1>
-    </header>
-    <main>
-        <section class="summary-box">
-            <div class="card">
-                <h3>Total Cases</h3>
-                <p id="totalCasesCard">0</p>
-            </div>
-            <div class="card">
-                <h3>Peak Date</h3>
-                <p id="peakDateCard">N/A</p>
-            </div>
-            <div class="card">
-                <h3>Growth Rate</h3>
-                <p id="growthRateCard">0%</p>
-            </div>
-        </section>
-        <section class="controls">
-            <div class="control-group">
-                <label for="countrySelect">Select Country:</label>
-                <select id="countrySelect"></select>
-            </div>
-            <div class="control-group">
-                <label>Display View:</label>
-                <button id="toggleChartType" class="btn">Switch to Bar Chart</button>
-            </div>
-        </section>
-        <section class="chart-container">
-            <canvas id="covidChart"></canvas>
-        </section>
-    </main>
-    <script src="script.js"></script>
+  <h1>COVID-19 Early Outbreak Dashboard</h1>
+
+  <label for="countrySelect">Select Country:</label>
+  <select id="countrySelect"></select>
+
+  <button id="toggleBtn">Switch to Bar Chart</button>
+
+  <div>
+    <p>Total Cases: <span id="totalCases">-</span></p>
+    <p>Peak Date: <span id="peakDate">-</span></p>
+    <p>Growth Rate: <span id="growthRate">-</span></p>
+  </div>
+
+  <canvas id="covidChart"></canvas>
+
+  <script src="script.js"></script>
 </body>
 </html>
