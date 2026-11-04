@@ -1,33 +1,38 @@
-<!DOCTYPE html>
-<html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>COVID-19 Dashboard</title><script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<style>body{font-family:Arial;padding:16px;background:#f4f6f8}h1{font-size:26px}.card{background:#fff;padding:14px;border-radius:10px;margin-bottom:12px}select,button{width:100%;padding:10px;font-size:16px;margin:6px 0}button{background:#111;color:#fff}.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}.stat{background:#eef2ff;padding:12px;border-radius:8px}.stat b{font-size:20px;display:block}</style></head>
-<body><h1>COVID-19 Early Outbreak Dashboard</h1>
-<div class="card"><label>Select Country:</label><select id="countrySelect"></select><button id="toggleBtn">Switch to Line Chart</button></div>
-<div class="card stats"><div class="stat"><span>Total Cases</span><b id="totalCases">-</b></div><div class="stat"><span>Active Cases</span><b id="activeCases">-</b></div><div class="stat"><span>Peak Date</span><b id="peakDate">-</b></div><div class="stat"><span>Growth Rate</span><b id="growthRate">-</b></div></div>
-<div class="card"><canvas id="myChart"></canvas><p id="insight"></p></div>
 <script>
-const D=[
-{c:"China",t:[[548,17,28],[9809,213,280],[40270,909,3656],[79968,2873,44268],[82095,3300,75762]]},
-{c:"Italy",t:[[0,0,0],[2,0,0],[3,0,0],[1694,34,83],[105792,12428,15729]]},
-{c:"South Korea",t:[[1,0,0],[11,0,0],[28,0,4],[3736,18,30],[9786,162,5408]]},
-{c:"United States",t:[[1,0,0],[7,0,0],[12,0,3],[75,1,6],[186101,3865,6910]]},
-{c:"South Africa",t:[[0,0,0],[0,0,0],[0,0,0],[0,0,0],[1353,5,31]]}];
-const dates=["2020-01-22","2020-01-31","2020-02-10","2020-03-01","2020-03-31"];
-const sel=document.getElementById("countrySelect"),tot=document.getElementById("totalCases"),act=document.getElementById("activeCases"),pk=document.getElementById("peakDate"),gr=document.getElementById("growthRate"),ins=document.getElementById("insight"),btn=document.getElementById("toggleBtn"),ctx=document.getElementById("myChart");
-let chart=null,type="bar";
-D.forEach(x=>{let o=document.createElement("option");o.value=x.c;o.textContent=x.c;sel.appendChild(o)});
+var D = [
+{c:"China", v:[548,9809,40270,79968,82095]},
+{c:"Italy", v:[0,2,3,1694,105792]},
+{c:"South Korea", v:[1,11,28,3736,9786]},
+{c:"United States", v:[1,7,12,75,186101]},
+{c:"South Africa", v:[0,0,0,0,1353]}
+];
+var dates = ["Jan 22","Jan 31","Feb 10","Mar 1","Mar 31"];
+var sel = document.getElementById("countrySelect");
+for(var i=0;i<D.length;i++){var o=document.createElement("option");o.value=D[i].c;o.textContent=D[i].c;sel.appendChild(o);}
 function upd(){
-let co=D.find(x=>x.c===sel.value),tl=co.t,last=tl[tl.length-1],prev=tl[tl.length-2];
-let daily=tl.map((v,i)=>i===0?v[0]:v[0]-tl[i-1][0]);
-let active=last[0]-last[1]-last[2],mx=-1,pd=dates[0];
-daily.forEach((v,i)=>{if(v>mx){mx=v;pd=dates[i]}});
-let g=prev[0]>0?((last[0]-prev[0])/prev[0]*100):0;
-tot.textContent=last[0].toLocaleString();act.textContent=active.toLocaleString();pk.textContent=pd;gr.textContent=g.toFixed(1)+"%";ins.textContent=co.c+": Peak "+mx.toLocaleString()+" on "+pd;
-if(chart)chart.destroy();
-chart=new Chart(ctx,{type:type,data:{labels:dates,datasets:[{label:"Daily New Cases - "+co.c,data:daily,backgroundColor:"#a5b4fc",borderColor:"#4338ca",borderWidth:2}]},options:{responsive:true,scales:{y:{beginAtZero:true}}}});
+var co=null;
+for(var i=0;i<D.length;i++){if(D[i].c===sel.value){co=D[i];}}
+var last=co.v[co.v.length-1];
+var prev=co.v[co.v.length-2];
+var daily=[];
+for(var i=0;i<co.v.length;i++){if(i===0){daily.push(co.v[0]);}else{daily.push(co.v[i]-co.v[i-1]);}}
+var mx=-1;var pd=dates[0];
+for(var i=0;i<daily.length;i++){if(daily[i]>mx){mx=daily[i];pd=dates[i];}}
+var g=0;if(prev>0){g=(last-prev)/prev*100;}
+document.getElementById("totalCases").textContent=last.toLocaleString();
+document.getElementById("activeCases").textContent=last.toLocaleString();
+document.getElementById("peakDate").textContent=pd;
+document.getElementById("growthRate").textContent=g.toFixed(1)+"%";
+document.getElementById("insight").textContent=co.c+": Peak "+mx.toLocaleString()+" on "+pd;
+var box=document.getElementById("myChart");
+var html="";
+for(var i=0;i<daily.length;i++){
+var h=Math.round(daily[i]/mx*120);
+if(h<3){h=3;}
+html+="<div style='display:flex;align-items:center;margin:6px 0'><span style='width:60px;font-size:12px'>"+dates[i]+"</span><div style='background:#4338ca;height:20px;width:"+h+"px'></div><span style='font-size:12px;margin-left:6px'>"+daily[i].toLocaleString()+"</span></div>";
+}
+box.innerHTML=html;
 }
 sel.addEventListener("change",upd);
-btn.addEventListener("click",()=>{type=type==="bar"?"line":"bar";btn.textContent=type==="bar"?"Switch to Line Chart":"Switch to Bar Chart";upd()});
 upd();
-</script></body></html>
+</script>
