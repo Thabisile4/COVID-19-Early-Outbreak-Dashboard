@@ -1,3 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>COVID-19 Early Outbreak Dashboard</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;padding:16px;background:#f8fafc;color:#111}
+h1{font-size:22px}
+select{padding:10px;font-size:16px;width:100%;max-width:320px;margin:10px 0}
+.cards{display:flex;flex-wrap:wrap;gap:10px}
+.card{background:#fff;border:1px solid #ddd;border-radius:10px;padding:12px;min-width:140px;flex:1}
+.card small{color:#666}
+.card b{font-size:20px;display:block;margin-top:4px}
+#myChart{background:#fff;border:1px solid #ddd;border-radius:10px;padding:12px;margin-top:12px}
+#insight{background:#eef2ff;padding:12px;border-radius:10px;margin-top:12px}
+</style>
+</head>
+<body>
+<h1>COVID-19 Early Outbreak Dashboard</h1>
+<p>Jan 22 - Mar 31, 2020 • Select a country</p>
+
+<select id="countrySelect"></select>
+
+<div class="cards">
+<div class="card"><small>Total Cases</small><b id="totalCases">-</b></div>
+<div class="card"><small>Active Cases</small><b id="activeCases">-</b></div>
+<div class="card"><small>Peak Date</small><b id="peakDate">-</b></div>
+<div class="card"><small>Growth Rate</small><b id="growthRate">-</b></div>
+</div>
+
+<div id="myChart"></div>
+<div id="insight"></div>
+
 <script>
 var D = [
 {c:"China", v:[548,9809,40270,79968,82095]},
@@ -36,3 +70,5 @@ box.innerHTML=html;
 sel.addEventListener("change",upd);
 upd();
 </script>
+</body>
+</html>
