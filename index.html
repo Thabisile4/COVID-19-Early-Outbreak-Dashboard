@@ -3,17 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>COVID-19 Early Outbreak Dashboard - Milestone 1</title>
+    <title>COVID-19 Early Outbreak Dashboard - Milestone 3</title>
+    <!-- Link to your CSS layout styles -->
     <link rel="stylesheet" href="style.css">
+    <!-- Live official production script for Chart.js (UMD Universal Build) -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.1/dist/chart.umd.min.js"></script>
 </head>
 <body>
     <div class="dashboard-container">
         <header>
             <h1>COVID-19 Early Outbreak Dashboard</h1>
-            <p>Milestone 1: Setup & Data Loading</p>
+            <p>Milestone 3: All Charts & Metrics Overview</p>
         </header>
 
-        <!-- Country Selector Dropdown -->
+        <!-- Country Selector Dropdown Component -->
         <section class="control-panel">
             <label for="countrySelect">Select Country:</label>
             <select id="countrySelect">
@@ -24,9 +27,41 @@
                 <option value="South Africa">South Africa</option>
             </select>
         </section>
+
+        <!-- 4 Core Summary Metric Overview Cards -->
+        <section class="metrics-grid">
+            <div class="card confirmed">
+                <h3>Confirmed Cases</h3>
+                <p id="metric-confirmed">0</p>
+            </div>
+            <div class="card deaths">
+                <h3>Deaths</h3>
+                <p id="metric-deaths">0</p>
+            </div>
+            <div class="card recoveries">
+                <h3>Recoveries</h3>
+                <p id="metric-recoveries">0</p>
+            </div>
+            <div class="card active">
+                <h3>Active Cases</h3>
+                <p id="metric-active">0</p>
+            </div>
+        </section>
+
+        <!-- Twin Visual Dashboard Charts Layout Canvas -->
+        <main class="dashboard-charts">
+            <div class="chart-card">
+                <h2>Cumulative Trends Over Time</h2>
+                <canvas id="lineChart"></canvas>
+            </div>
+            <div class="chart-card">
+                <h2>Daily New Cases</h2>
+                <canvas id="barChart"></canvas>
+            </div>
+        </main>
     </div>
 
-    <!-- This line tells the browser to run your separate script file -->
+    <!-- Link to your data extraction script -->
     <script src="script.js"></script>
 </body>
 </html>
