@@ -3,14 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>COVID-19 Early Outbreak Dashboard - Milestone 1</title>
+    <title>COVID-19 Early Outbreak Dashboard - Milestone 2</title>
     <link rel="stylesheet" href="style.css">
+    <!-- 1. Include Chart.js library so we can render graphs -->
+    <script src="https://jsdelivr.net"></script>
 </head>
 <body>
     <div class="dashboard-container">
         <header>
             <h1>COVID-19 Early Outbreak Dashboard</h1>
-            <p>Milestone 1: Setup & Data Loading</p>
+            <p>Milestone 2: Charts Implementation</p>
         </header>
 
         <!-- Country Selector Dropdown -->
@@ -24,9 +26,16 @@
                 <option value="South Africa">South Africa</option>
             </select>
         </section>
+
+        <!-- 2. Chart Display Box -->
+        <main class="dashboard-charts">
+            <div class="chart-card">
+                <h2>Cumulative Confirmed Cases Over Time</h2>
+                <canvas id="lineChart"></canvas>
+            </div>
+        </main>
     </div>
 
-    <!-- This line tells the browser to run your separate script file -->
     <script src="script.js"></script>
 </body>
 </html>
