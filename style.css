@@ -1,4 +1,4 @@
-/* Milestone 1 Base Reset */
+/* Base Reset */
 * {
     margin: 0;
     padding: 0;
@@ -10,22 +10,16 @@ body {
     background-color: #f9fafb;
     color: #1f2937;
     padding: 2rem;
-    display: flex;
-    justify-content: center;
 }
 
 .dashboard-container {
-    width: 100%;
-    max-width: 600px;
-    background-color: #ffffff;
-    padding: 2rem;
-    border-radius: 8px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
 }
 
 header {
     margin-bottom: 2rem;
+    text-align: center;
 }
 
 header h1 {
@@ -36,20 +30,22 @@ header h1 {
 
 header p {
     color: #6b7280;
-    font-size: 0.95rem;
 }
 
-/* Dropdown Alignment */
+/* Selector Panel */
 .control-panel {
+    background-color: #ffffff;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+    margin-bottom: 2rem;
     display: flex;
-    flex-direction: column;
     align-items: center;
-    gap: 0.5rem;
+    gap: 1rem;
 }
 
 .control-panel label {
     font-weight: 600;
-    color: #374151;
 }
 
 .control-panel select {
@@ -59,7 +55,24 @@ header p {
     font-size: 1rem;
     background-color: #ffffff;
     cursor: pointer;
-    width: 100%;
-    max-width: 250px;
 }
 
+/* Milestone 2: Chart Card Container Styling */
+.dashboard-charts {
+    margin-top: 2rem;
+}
+
+.chart-card {
+    background-color: #ffffff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.chart-card h2 {
+    font-size: 1.1rem;
+    color: #374151;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid #f3f4f6;
+}
